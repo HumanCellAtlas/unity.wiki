@@ -1,0 +1,19 @@
+# Overview
+Unity is a benchmarking system that allows scientific analyses to be assessed against reference analyses with custom benchmarking scripts in a automated manner. Unity workflows chain together a scientific analysis and a benchmarking analysis via an 'orchestration' WDL that calls each analysis in series. Administrators add Unity workflows so that users can benchmark new analyses against a fixed reference analysis. 
+
+In order to add a new Unity workflow, an administrator will to have the following prerequisites already completed and ready for use:
+
+## Reference Analysis (aka. scientific analysis)
+This is the reference scientific analysis that users will be comparing their own analyses against.  It must be added to the FireCloud Methods Repository, and be publicly visible.  There is no restriction on the kind of analysis that can be added, provided it will run with the benchmarking analysis.
+
+## Benchmark Analysis
+This is the analysis that performs the comparison between the reference scientific analysis and the user-supplied scientific analysis.  It must be added to the FireCloud Methods Repository, and be publicly visible.  At a minimum, it must accept as one of the inputs the output from an existing run of the reference analysis (as the control), and then accept the corresponding output from the user-supplied scientific analysis.  There are no requirements on the kind of comparison/benchmarking performed, provided it outputs a report or QC matrix that can be understood by the user.
+
+## Orchestration WDL
+This is the WDL that is submitted by the user (to FireCloud via Unity) to benchmark their analysis against the reference.  The orchestration WDL must be added to the FireCloud Methods Repository, and be publicly visible.  The orchestration WDL should call the scientific analysis, and relate the outputs of the scientific analysis as inputs to the benchmarking analysis along and provide the outputs from the reference analysis to use as the reference analysis data.  Provided that the reference analysis and the user-supplied analysis have identical input parameters, Unity will be able to substitute the user-supplied analysis in this WDL with the reference analysis, and then pipe the outputs to the benchmarking analysis.
+
+## Orchestration configuration
+This configuration matches with the orchestration WDL, and must be stored inside the FireCloud workspace.  This configuration will have links to the existing output(s) from a previous run of the reference analysis, and any other files that are required by either the reference or benchmarking analysis.
+
+## FireCloud Workspace
+This workspace is where the configuration for the orchestration WDL will be saved, along with any necessary input/outputs files required by any of the aforementioned analyses.  This workspace should be placed inside a billing project that is owned by the Google service account that is configured in the installation of Unity to which it is paired.
