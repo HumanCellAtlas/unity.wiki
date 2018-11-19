@@ -1,7 +1,7 @@
 # Overview
-Unity is a benchmarking system that allows scientific analyses to be assessed against a reference scientific analysis using a custom benchmarking script. Unity workflows chain together a scientific analysis and a benchmarking analysis via an 'orchestration' WDL that calls each analysis in series. Administrators add Unity workflows so that users can benchmark new scientific analyses against a fixed reference scientific analysis. 
+Unity is a benchmarking system that allows user-supplied scientific analyses to be assessed against a reference scientific analysis using a custom benchmarking script. A reference analysis chain together a scientific analysis WDL and a benchmarking analysis WDL via an 'orchestration' WDL that calls each analysis WDL in series. Administrators add reference analysis so that users can benchmark new scientific analyses against a fixed reference scientific analysis. 
 
-In order to add a new Unity workflow, an administrator will to have the following prerequisites already completed and ready for use:
+In order to add a new reference analysis, an administrator will to have the following prerequisites already completed and ready for use:
 
 ## Scientific Analysis
 This is the reference scientific analysis that users will be comparing their own analysis against.  It must be added to the FireCloud Methods Repository, and be publicly visible.  There is no restriction on the kind of analysis that can be added, provided it will run with the benchmarking analysis.
