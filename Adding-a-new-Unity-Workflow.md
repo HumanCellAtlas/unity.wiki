@@ -14,7 +14,7 @@ This is the analysis that performs the comparison between the reference scientif
 ## Orchestration WDL
 This is the WDL that is submitted by the user (to FireCloud via Unity) to benchmark their scientific analysis against the reference scientific analysis.  The orchestration WDL must be added to the FireCloud Methods Repository, and be publicly visible.  The orchestration WDL should call the scientific analysis, and relate the outputs of the scientific analysis as inputs to the benchmarking analysis along and provide the outputs from the reference scientific analysis to use as the reference analysis data.  Provided that the reference scientific analysis and the user-supplied scientific analysis have identical input parameters, Unity will be able to substitute the user-supplied scientific analysis in this WDL with the reference scientific analysis, and then pipe the outputs to the benchmarking analysis.
 
-## Method Configuration
+## Method Configuration for Orchestration WDL
 The configuration for the Orchestration method must be stored inside the FireCloud workspace.  This configuration will have links to the existing output(s) from a previous run of the reference analysis, and any other files that are required by either the reference or benchmarking analysis.
 
 ## FireCloud Workspace
