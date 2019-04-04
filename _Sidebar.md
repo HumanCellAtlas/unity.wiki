@@ -1,2 +1,5 @@
 1. [Overview](https://github.com/HumanCellAtlas/unity/wiki)
+1. [Benchmarking Analyses](https://github.com/HumanCellAtlas/unity/wiki/Benchmarking-Analyses.md)
+1. [Reference Analysis requirements](https://github.com/HumanCellAtlas/unity/wiki/Reference-Analysis-Requirements.md)
+1. [Prepare Reference Analysis WDLs](https://github.com/HumanCellAtlas/unity/wiki/Prepare-WDLs.md)
 1. [Adding a New Reference Analysis](https://github.com/HumanCellAtlas/unity/wiki/Adding-a-New-Reference-Analysis)
